@@ -13,8 +13,8 @@ android {
         applicationId "com.mala.digital_joper_mala"
         minSdk 25
         targetSdk 37
-        versionCode 17
-        versionName "2.4"
+        versionCode 18
+        versionName "2.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
