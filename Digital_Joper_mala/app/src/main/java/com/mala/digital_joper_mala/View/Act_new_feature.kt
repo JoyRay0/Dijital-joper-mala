@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -53,6 +54,7 @@ import com.mala.digital_joper_mala.View.main_theme_ui.theme.Digital_Joper_malaTh
 import com.mala.digital_joper_mala.View.main_theme_ui.theme.LightBackground
 import com.mala.digital_joper_mala.View.main_theme_ui.theme.LightStatusBar
 import com.mala.digital_joper_mala.View.main_theme_ui.theme.LightToolBar
+import com.rk_softwares.lawguidebook.Helper.ScreenSize
 
 class Act_new_feature : ComponentActivity() {
 
@@ -119,9 +121,21 @@ private fun NewFeatureFullScreen(
 
     //===================================================
 
-    val textList = emptyList<String>()
+    val textList = listOf(
+        "১। এখানে জপের সংখ্যা বা দৈনিক জপের সীমা নির্ধারণ করতে পারবেন।",
+        "২। আপনার সংরক্ষিত মন্ত্রগুলো এখানে দেখতে পারবেন।",
+        "৩। প্রতিদিনের জপের হিসাব ও পরিসংখ্যান দেখতে পারবেন।",
+        "৪। আপনার জপের অর্জন ও মাইলফলকগুলো এখানে দেখতে পারবেন।",
+        "৫। জপের বাটনের ভাইব্রেশন চালু বা বন্ধ করতে পারবেন।"
+    )
 
-    val imageList = emptyList<Int>()
+    val imageList = listOf(
+        R.drawable.img_new_feature_limit,
+        R.drawable.img_new_feature_your_mantra,
+        R.drawable.img_new_feature_history,
+        R.drawable.img_new_feature_achievement,
+        R.drawable.img_new_feature_setting,
+    )
 
     //=================================================
 
@@ -160,7 +174,7 @@ private fun NewFeatureFullScreen(
                 if (textList.isEmpty() || imageList.isEmpty()){
 
                     Text( text = "কোন নতুন ফিচার যুক্ত হয়নি ।",
-                        fontSize = 16.sp,
+                        fontSize = ScreenSize().responsiveTextSize(16, 18, 20),
                         fontFamily = BanglaHelper.banglaFont(),
                         fontWeight = FontWeight.Normal,
                         color = if (isDark) Color(0xFFFFFFFF) else Color(0xFF000000),
@@ -178,14 +192,14 @@ private fun NewFeatureFullScreen(
                     textList.forEachIndexed { index, text ->
 
                         Text(text = text,
-                            fontSize = 16.sp,
+                            fontSize = ScreenSize().responsiveTextSize(16, 18, 20),
                             fontFamily = BanglaHelper.banglaFont(),
                             fontWeight = FontWeight.Normal,
                             color = if (isDark) Color(0xFFFFFFFF) else Color(0xFF000000),
                             textAlign = TextAlign.Start,
                             modifier = Modifier
                                 .wrapContentWidth()
-                                .padding(4.dp)
+                                .padding(6.dp)
                                 .align(Alignment.Start)
                         )
 
@@ -195,7 +209,7 @@ private fun NewFeatureFullScreen(
                             contentDescription = "",
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(400.dp)
+                                .wrapContentHeight()
                                 .background(color = Color(0xFFF0CCCC))
                                 .padding(5.dp)
                                 .align(Alignment.CenterHorizontally)
@@ -204,6 +218,8 @@ private fun NewFeatureFullScreen(
                         Spacer(modifier = Modifier.height(7.dp))
 
                     }
+
+                    Spacer(modifier = Modifier.height(7.dp))
 
                 }
 
