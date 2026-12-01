@@ -23,12 +23,6 @@ class TrackerDTO{
 
 }
 
-class ActivityDataDTO{
-
-    public ?string $activity = null;
-    public ?string $duration = null;
-
-}
 
 class Tracker{
 
@@ -43,8 +37,6 @@ class Tracker{
             "activity_data" => "array"
         ];
 
-        $requiredActivityFiled = ["activity", "duration"];
-
         $trackerData = (!empty($request->getParsedBody())) ? $request->getParsedBody() : [];
 
         /* Tracker body check */
@@ -54,6 +46,8 @@ class Tracker{
             if(!isset($trackerData[$field]) || 
             get_debug_type($trackerData[$field]) !== $type
             ){
+
+                Log::writeNormalLog("Tracker_Data", "Filed = $field");
 
                 return ResHelper::errorResponse(
                     $response,
@@ -68,40 +62,38 @@ class Tracker{
 
         foreach ($trackerData["activity_data"] as $activityData){
 
-            foreach ($requiredActivityFiled as $activityFiled){
+            if(!isset($activityData["activity"], $activityData["duration"]) ||
+                !is_string($activityData["activity"]) ||
+                !is_int($activityData["duration"])
+            ){
 
-                if(!isset($activityData[$activityFiled]) || !is_string($activityData[$activityFiled])){
+                Log::writeNormalLog("Tracker_Data_Activity", "Activity filed not matched");
 
-                    return ResHelper::errorResponse(
-                        $response,
-                        Https::BadRequest->value
-                    );
+                return ResHelper::errorResponse(
+                    $response,
+                    Https::BadRequest->value
+                );
 
-                }
-
-            }//loop
+            }
 
         }//loop
 
         $tracker_dto = new TrackerDTO();
 
-        $tracker_dto->deviceId = strip_tags(trim($trackerData["device_id"]));
-        $tracker_dto->androidVersion = strip_tags(trim($trackerData["android_version"]));
-        $tracker_dto->sdkVersion = strip_tags(trim($trackerData["sdk_version"]));
-        $tracker_dto->countryCode = strip_tags(trim($trackerData["country_code"]));
-        $tracker_dto->lastOpen = strip_tags(trim($trackerData["last_open"]));
+        $tracker_dto->deviceId = strip_tags(trim($trackerData['device_id']));
+        $tracker_dto->androidVersion = strip_tags(trim($trackerData['android_version']));
+        $tracker_dto->sdkVersion = strip_tags(trim($trackerData['sdk_version']));
+        $tracker_dto->countryCode = strip_tags(trim($trackerData['country_code']));
+        $tracker_dto->lastOpen = strip_tags(trim($trackerData['last_open']));
         $tracker_dto->activityData = [];
 
-        foreach ($trackerData["activity_data"] as $_activity){
+        foreach ($trackerData['activity_data'] as $activity){
 
-            $activity_data = new ActivityDataDTO();
-
-            $activity_data->activity = $_activity[$requiredActivityFiled[0]];
-            $activity_data->duration = $_activity[$requiredActivityFiled[1]];
-
-            if(!preg_match("/^[a-zA-Z0-9_]+$/", $_activity[$requiredActivityFiled[0]]) ||
-            !preg_match("/^[0-9]+$/", $_activity[$requiredActivityFiled[1]])
+            if(!preg_match("/^[a-zA-Z0-9_]+$/", $activity['activity']) || 
+            $activity['duration'] <= 0
             ){
+
+                Log::writeNormalLog("Tracker_Data_Activity", "Regex not matched");
 
                 return ResHelper::errorResponse(
                     $response,
@@ -110,7 +102,7 @@ class Tracker{
 
             }else{
 
-                $tracker_dto->activityData[] = $activity_data;
+                $tracker_dto->activityData[] = $activity;
 
             }
 
@@ -132,9 +124,12 @@ class Tracker{
 
             /* Insert activity data */
 
-            foreach ($tracker_dto->activityData as $activity){
+            foreach ($tracker_dto->activityData as $final_activity){
 
-                $db->insertOneActivity($activity[$requiredActivityFiled[0]], $activity[$requiredActivityFiled[1]]);
+                $db->insertOneActivity(
+                    $final_activity['activity'],
+                    $final_activity['duration']
+                );
 
             }//loop
 
