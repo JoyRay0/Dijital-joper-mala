@@ -7,7 +7,11 @@ plugins {
 
 android {
     namespace 'com.mala.digital_joper_mala'
-    compileSdk 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId "com.mala.digital_joper_mala"
