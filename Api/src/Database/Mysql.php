@@ -104,7 +104,7 @@ class Mysql{
     public function insertOneActivity(
         string $activityName,
         int $duration
-    ){
+    ) : bool {
 
         $activityColumnName = "activity_name";
         $activityColumnDuration = "duration";
@@ -131,7 +131,7 @@ class Mysql{
 
             $updateStmt->execute([$totalDuration, $activityName]);
 
-            return;
+            return true;
 
         }
 
@@ -143,7 +143,7 @@ class Mysql{
             "INSERT INTO $this->activityTable ($activityColumnName, $activityColumnDuration) VALUES (?, ?)"
         );
 
-        $stmt->execute([$activityName, $duration]);
+        return $stmt->execute([$activityName, $duration]);
 
     }
 
