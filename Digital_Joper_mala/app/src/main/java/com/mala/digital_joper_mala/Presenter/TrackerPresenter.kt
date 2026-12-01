@@ -83,6 +83,7 @@ class TrackerPresenter(
 
                     model.sendTrackerDataToServer(
                         tracker = Tracker(
+                            deviceId = SecurityKey.androidID(context),
                             androidVersion = deviceData!!.androidVersion,
                             sdkVersion = deviceData.sdkVersion,
                             countryCode = deviceData.countryCode,
