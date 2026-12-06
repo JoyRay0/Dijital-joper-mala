@@ -18,6 +18,7 @@ class DeviceInfoDatabase(val context: Context) : SQLiteOpenHelper(
         const val DEVICE_ID = "device_id"
         const val COUNTRY = "country"
         const val SDK_VERSION = "sdk"
+        const val DEVICE_NAME = "device_name"
         const val ANDROID_VERSION = "android_version"
         const val LAST_OPEN = "last_open"
 
