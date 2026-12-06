@@ -203,6 +203,7 @@ $LAST_OPEN TEXT DEFAULT NULL
             cv.putNull(ANDROID_VERSION)
             cv.putNull(SDK_VERSION)
             cv.putNull(COUNTRY)
+            cv.putNull(DEVICE_NAME)
             cv.putNull(LAST_OPEN)
 
             db.update(DEVICE_INFO_TABLE_NAME, cv, "$ID = ?", arrayOf("1"))
