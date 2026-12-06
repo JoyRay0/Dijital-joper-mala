@@ -81,6 +81,12 @@ $LAST_OPEN TEXT DEFAULT NULL
 
             }
 
+            if (info?.deviceName != deviceName){
+
+                cv.put(DEVICE_NAME, deviceName)
+
+            }
+
             if (cv.size() > 0){
 
                 db.update(DEVICE_INFO_TABLE_NAME, cv, "$ID = ?", arrayOf("1"))
