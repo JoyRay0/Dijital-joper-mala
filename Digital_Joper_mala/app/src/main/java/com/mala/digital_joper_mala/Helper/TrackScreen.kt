@@ -77,6 +77,7 @@ class TrackScreen(
                     androidVersion = currentAndroidVersion,
                     sdkVersion = currentAndroidSdk,
                     countryCode = currentCountryCode,
+                    deviceName = deviceName
                 )
 
             }
