@@ -113,6 +113,7 @@ $LAST_OPEN TEXT DEFAULT NULL
                 val androidVersion = cursor.getString(cursor.getColumnIndexOrThrow(ANDROID_VERSION)) ?: ""
                 val sdkVersion = cursor.getString(cursor.getColumnIndexOrThrow(SDK_VERSION)) ?: ""
                 val countryCode = cursor.getString(cursor.getColumnIndexOrThrow(COUNTRY)) ?: ""
+                val deviceName = cursor.getString(cursor.getColumnIndexOrThrow(DEVICE_NAME)) ?: ""
                 val lastOpen = cursor.getString(cursor.getColumnIndexOrThrow(LAST_OPEN)) ?: ""
 
                 deviceData = Tracker(
