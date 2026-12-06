@@ -121,6 +121,7 @@ $LAST_OPEN TEXT DEFAULT NULL
                     androidVersion = androidVersion,
                     sdkVersion = sdkVersion,
                     countryCode = countryCode,
+                    deviceName = deviceName,
                     lastOpen = lastOpen
                 )
 
