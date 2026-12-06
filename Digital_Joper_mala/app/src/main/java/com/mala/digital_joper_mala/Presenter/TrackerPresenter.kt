@@ -41,7 +41,7 @@ class TrackerPresenter(
 
         scopeIO.launch {
 
-            model.insertDeviceInfo(androidVersion, sdkVersion, countryCode)
+            model.insertDeviceInfo(androidVersion, sdkVersion, countryCode, deviceName)
 
         }
 
