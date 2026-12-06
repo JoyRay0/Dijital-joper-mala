@@ -53,7 +53,7 @@ $LAST_OPEN TEXT DEFAULT NULL
 
     fun insertDeviceInfo(androidVersion : String, sdkVersion : Int, countryCode : String){
 
-        if (androidVersion.isEmpty() || sdkVersion <= 0 || countryCode.isEmpty()) return
+        if (androidVersion.isEmpty() || sdkVersion <= 0 || countryCode.isEmpty() || deviceName.isEmpty()) return
 
         val db = dbOpen(true)
 
