@@ -49,7 +49,12 @@ $LAST_OPEN TEXT DEFAULT NULL
         oldVersion: Int,
         newVersion: Int
     ) {
-        db?.execSQL("DROP TABLE IF EXISTS $DEVICE_INFO_TABLE_NAME")
+
+        if (oldVersion < newVersion){
+
+            db?.execSQL("DROP TABLE IF EXISTS $DEVICE_INFO_TABLE_NAME")
+
+        }
         onCreate(db)
     }
 
