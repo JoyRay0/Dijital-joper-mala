@@ -162,13 +162,15 @@ class Mysql{
         string $android_version,
         string $sdk_version,
         string $country_code,
-        string $last_open
+        string $last_open,
+        string $device_name
     ){
 
         $trackDeviceId = "device_id";
         $trackAndroidVersion = "android_version";
         $trackSqkVersion = "sdk_version";
         $trackCountryCode = "country_code";
+        $trackDeviceName = "device_name";
         $trackLastOpen = "last_open";
 
         /*
@@ -187,7 +189,7 @@ class Mysql{
         if($result !== false){
 
             $updateStmt = $this->connection->prepare(
-                "UPDATE $this->trackerTable SET $trackAndroidVersion = ?, $trackSqkVersion = ?, $trackCountryCode = ?, $trackLastOpen  = ? WHERE $trackDeviceId = ?"
+                "UPDATE $this->trackerTable SET $trackAndroidVersion = ?, $trackSqkVersion = ?, $trackCountryCode = ?, $trackDeviceName = ? ,$trackLastOpen  = ? WHERE $trackDeviceId = ?"
             );
 
             $updateStmt->execute([
@@ -195,7 +197,8 @@ class Mysql{
                 $sdk_version,
                 $country_code,
                 $last_open,
-                $device_id
+                $device_id,
+                $device_name
             ]);
 
             return;
@@ -209,11 +212,11 @@ class Mysql{
 
         $stmt = $this->connection->prepare(
             "INSERT INTO $this->trackerTable (
-            $trackDeviceId, $trackAndroidVersion, $trackSqkVersion, $trackCountryCode, $trackLastOpen
-            ) VALUES (?, ?, ?, ?, ?)"
+            $trackDeviceId, $trackAndroidVersion, $trackSqkVersion, $trackCountryCode, $trackLastOpen, $trackDeviceName
+            ) VALUES (?, ?, ?, ?, ?, ?)"
         );
 
-        $stmt->execute([$device_id, $android_version, $sdk_version, $country_code, $last_open]);
+        $stmt->execute([$device_id, $android_version, $sdk_version, $country_code, $last_open, $device_name]);
 
     }
 

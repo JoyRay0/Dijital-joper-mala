@@ -19,6 +19,7 @@ class TrackerDTO{
     public ?string $sdkVersion = null;
     public ?string $countryCode = null;
     public ?string $lastOpen = null;
+    public ?string $deviceName = null;
     public ?array $activityData = null;
 
 }
@@ -27,56 +28,33 @@ class TrackerDTO{
 class Tracker{
 
     public function tracker(Request $request, Response $response){
-    
-        $requiredFields = [
-            "device_id" => "string", 
-            "android_version" => "string", 
-            "sdk_version" => "string", 
-            "country_code" => "string", 
-            "last_open" => "string",
-            "activity_data" => "array"
-        ];
 
         $trackerData = (!empty($request->getParsedBody())) ? $request->getParsedBody() : [];
 
         /* Tracker body check */
 
-        foreach ($requiredFields as $field => $type){
+        if(empty($trackerData)){
 
-            if(!isset($trackerData[$field]) || 
-            get_debug_type($trackerData[$field]) !== $type
-            ){
+            Log::writeNormalLog("Tracker_Data", "Empty tracker data");
 
-                Log::writeNormalLog("Tracker_Data", "Filed = $field");
+            return ResHelper::errorResponse(
+                $response,
+                Https::BadRequest->value
+            );
 
-                return ResHelper::errorResponse(
-                    $response,
-                    Https::BadRequest->value
-                );
+        }
 
-            }
+        if(!$this->validateTrackerData($trackerData)){
 
-        }//loop
+            Log::writeErrorLog("Invalid tracker data");
 
-        /* Activity data body check */
+            return ResHelper::errorResponse(
+                $response,
+                Https::BadRequest->value
+            );
 
-        foreach ($trackerData["activity_data"] as $activityData){
+        }
 
-            if(!isset($activityData["activity"], $activityData["duration"]) ||
-                !is_string($activityData["activity"]) ||
-                !is_int($activityData["duration"])
-            ){
-
-                Log::writeNormalLog("Tracker_Data_Activity", "Activity filed not matched");
-
-                return ResHelper::errorResponse(
-                    $response,
-                    Https::BadRequest->value
-                );
-
-            }
-
-        }//loop
 
         $tracker_dto = new TrackerDTO();
 
@@ -85,28 +63,8 @@ class Tracker{
         $tracker_dto->sdkVersion = strip_tags(trim($trackerData['sdk_version']));
         $tracker_dto->countryCode = strip_tags(trim($trackerData['country_code']));
         $tracker_dto->lastOpen = strip_tags(trim($trackerData['last_open']));
-        $tracker_dto->activityData = [];
-
-        foreach ($trackerData['activity_data'] as $activity){
-
-            if(!preg_match("/^[a-zA-Z0-9_]+$/", $activity['activity']) || 
-            $activity['duration'] <= 0
-            ){
-
-                Log::writeNormalLog("Tracker_Data_Activity", "Regex not matched");
-
-                return ResHelper::errorResponse(
-                    $response,
-                    Https::BadRequest->value
-                );
-
-            }else{
-
-                $tracker_dto->activityData[] = $activity;
-
-            }
-
-        };
+        $tracker_dto->deviceName = strip_tags(trim($trackerData['device_name']));
+        $tracker_dto->activityData = $trackerData['activity_data'];
 
         try{
 
@@ -119,7 +77,8 @@ class Tracker{
                 $tracker_dto->androidVersion,
                 $tracker_dto->sdkVersion,
                 $tracker_dto->countryCode,
-                $tracker_dto->lastOpen
+                $tracker_dto->lastOpen,
+                $tracker_dto->deviceName
             );
 
             /* Insert activity data */
@@ -127,8 +86,8 @@ class Tracker{
             foreach ($tracker_dto->activityData as $final_activity){
 
                 $db->insertOneActivity(
-                    $final_activity['activity'],
-                    $final_activity['duration']
+                    strip_tags(trim($final_activity['activity'])),
+                    strip_tags(trim($final_activity['duration']))
                 );
 
             }//loop
@@ -153,5 +112,114 @@ class Tracker{
         }
     
     }
+
+    private function validateTrackerData(array $trackerData) : bool {
+
+        $requiredFields = [
+            "device_id" => "string", 
+            "android_version" => "string", 
+            "sdk_version" => "string", 
+            "country_code" => "string", 
+            "last_open" => "string",
+            "device_name" => "string",
+            "activity_data" => "array"
+        ];
+
+        $tracker = new TrackerDTO();
+
+        $tracker->deviceId = trim($trackerData['device_id']);
+        $tracker->androidVersion = trim($trackerData['android_version']);
+        $tracker->sdkVersion = trim($trackerData['sdk_version']);
+        $tracker->countryCode = trim($trackerData['country_code']);
+        $tracker->lastOpen = trim($trackerData['last_open']);
+        $tracker->deviceName = trim($trackerData['device_name']);
+        $tracker->activityData = ($trackerData['activity_data']);
+
+        foreach ($requiredFields as $field => $type){
+
+            if(!isset($trackerData[$field]) || 
+            get_debug_type($trackerData[$field]) !== $type ||
+            empty($field)
+            ){
+
+                Log::writeNormalLog("Tracker_Data", " Filed = $field");
+
+                return false;
+
+            }
+
+        }//loop
+
+        //Check valid device information
+
+        if(
+            !preg_match("/^[a-zA-Z0-9]+$/", $tracker->deviceId) ||
+            !preg_match("/^[0-9]+$/", $tracker->androidVersion) ||
+            !preg_match("/^[0-9]+$/", $tracker->sdkVersion) ||
+            !preg_match("/^[A-Z]{2}+$/", $tracker->countryCode) || 
+            !preg_match("/^[a-zA-Z0-9 ]+$/", $tracker->deviceName) || 
+            !preg_match("/^[0-9-]+$/", $tracker->lastOpen)
+        ){
+
+            //file_put_contents(__DIR__ . "/invalid_tracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
+
+            Log::writeNormalLog("Tracker_Data_Device_Information", "Device information regex not matched");
+
+            return false;
+
+        }
+
+        /* Validate tracker data*/
+
+        if(empty($trackerData["activity_data"])){
+
+            //file_put_contents(__DIR__ . "/invalid_tracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
+
+            Log::writeNormalLog("Tracker_Data_Activity", "Empty activity array found");
+
+            return false;
+
+        }
+
+        foreach ($trackerData["activity_data"] as $activityData){
+
+            if(!is_array($activityData) || 
+            !isset($activityData["activity"], $activityData["duration"]) 
+            
+            ){
+
+                //file_put_contents(__DIR__ . "/invalid_tracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
+
+                Log::writeNormalLog("Tracker_Data_Activity", "Empty Activity or filed not matched");
+
+                return false;
+
+            }
+
+        }//loop
+
+        //Check valid activity name and duration
+
+        foreach ($trackerData['activity_data'] as $activity){
+
+            if(!preg_match("/^[a-zA-Z0-9_]+$/", $activity['activity']) || 
+            $activity['duration'] <= 0
+            ){
+
+                //file_put_contents(__DIR__ . "/invalid_tracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
+
+                Log::writeNormalLog("Tracker_Data_Activity", "Regex not matched");
+
+                return false;
+
+            }
+
+        };
+
+        //file_put_contents(__DIR__ . "/validTracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
+
+        return true;
+
+    }//fun end
 
 }

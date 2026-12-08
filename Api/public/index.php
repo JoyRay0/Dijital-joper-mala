@@ -34,15 +34,14 @@ date_default_timezone_set("Asia/Dhaka");
 
 $app->add(new AllHeader());
 
+$app->addRoutingMiddleware();
+$app->addBodyParsingMiddleware();
 
 if(isset($_ENV['DEBUG']) && $_ENV['DEBUG'] === 'true'){
 
     $app->addErrorMiddleware(true, true, true);
 
 }
-
-$app->addRoutingMiddleware();
-$app->addBodyParsingMiddleware();
 
 $responseFactory = AppFactory::determineResponseFactory();
 
