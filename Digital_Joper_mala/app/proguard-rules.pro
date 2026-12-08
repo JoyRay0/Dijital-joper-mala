@@ -20,8 +20,16 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# সব log মুছে ফেলুন
+# Gson annotations
+-keepattributes Signature
+-keepattributes *Annotation*
 
+# Keep all model classes and their fields
+-keep class com.mala.digital_joper_mala.Model.** {
+    *;
+}
 
-# OkHttp ব্যবহার করলে এগুলো যুক্ত করুন
+# Gson TypeToken
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
 
