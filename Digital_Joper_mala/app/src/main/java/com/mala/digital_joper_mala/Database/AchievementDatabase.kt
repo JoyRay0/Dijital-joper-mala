@@ -10,7 +10,7 @@ import com.mala.digital_joper_mala.Model.Achievement
 
 class AchievementDatabase(
     val context : Context
-) : SQLiteOpenHelper(context, "achievement.db", null, 9) {
+) : SQLiteOpenHelper(context, "achievement.db", null, 11) {
 
     private companion object{
 
