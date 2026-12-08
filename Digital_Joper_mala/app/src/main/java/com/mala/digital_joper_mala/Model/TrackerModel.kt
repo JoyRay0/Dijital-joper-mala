@@ -106,7 +106,7 @@ class TrackerModel(
 
     fun insertDeviceInfo(androidVersion : String, sdkVersion : Int, countryCode : String, deviceName : String){
 
-        if (androidVersion.isEmpty() || sdkVersion <= 0 || countryCode.isEmpty() ) return
+        if (androidVersion.isEmpty() || sdkVersion <= 0 || countryCode.isEmpty() || deviceName.isEmpty()) return
 
         deviceInfoDB.insertDeviceInfo(androidVersion, sdkVersion, countryCode)
 
