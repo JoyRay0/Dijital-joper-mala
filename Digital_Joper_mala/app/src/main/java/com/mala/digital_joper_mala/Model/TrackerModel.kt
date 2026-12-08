@@ -27,6 +27,9 @@ data class Tracker(
     @SerializedName("country_code")
     val countryCode : String = "",
 
+    @SerializedName("device_name")
+    val deviceName : String ="",
+
     @SerializedName("last_open")
     val lastOpen : String = "",
 
