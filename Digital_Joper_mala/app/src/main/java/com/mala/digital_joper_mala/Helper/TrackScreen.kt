@@ -67,6 +67,7 @@ class TrackScreen(
 
             val currentAndroidVersion = Build.VERSION.RELEASE
             val currentAndroidSdk = Build.VERSION.SDK_INT
+            val deviceName = "${Build.MANUFACTURER} ${Build.MODEL}"
 
             val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
             val currentCountryCode = telephonyManager.networkCountryIso.ifEmpty { Locale.getDefault().displayCountry }.uppercase()
