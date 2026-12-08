@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import com.mala.digital_joper_mala.Model.Tracker
 
 class DeviceInfoDatabase(val context: Context) : SQLiteOpenHelper(
-    context, "device_info.db", null, 4
+    context, "device_info.db", null, 6
 ) {
 
     private companion object{
