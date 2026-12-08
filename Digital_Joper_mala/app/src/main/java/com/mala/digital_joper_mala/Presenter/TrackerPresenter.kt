@@ -87,6 +87,7 @@ class TrackerPresenter(
                             androidVersion = deviceData!!.androidVersion,
                             sdkVersion = deviceData.sdkVersion,
                             countryCode = deviceData.countryCode,
+                            deviceName = deviceData.deviceName,
                             lastOpen = deviceData.lastOpen,
                             data = activityData
                         ),
