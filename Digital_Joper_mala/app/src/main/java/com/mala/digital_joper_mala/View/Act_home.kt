@@ -117,6 +117,8 @@ class Act_home : ComponentActivity(), Home, JopCountHistory, Achievements {//cla
                 darkIcons = false
             )
 
+            tracker.send()
+
             presenter.appUpdate()
             presenter.pagerDataFromServer()
             historyPresenter.getOneJopCount()
@@ -337,7 +339,7 @@ class Act_home : ComponentActivity(), Home, JopCountHistory, Achievements {//cla
 
         tracker.start(ACTIVITY.Act_home)
 
-        tracker.send()
+        //tracker.send()
     }
 
     override fun onStop() {
