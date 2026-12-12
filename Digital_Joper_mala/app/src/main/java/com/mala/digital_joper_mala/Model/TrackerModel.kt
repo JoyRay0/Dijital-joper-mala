@@ -69,6 +69,9 @@ class TrackerModel(
 
                     onSuccess(true)
 
+                    resetAllActivity()
+                    resetDeviceInfo()
+
                 }else{
 
                     onSuccess(false)
