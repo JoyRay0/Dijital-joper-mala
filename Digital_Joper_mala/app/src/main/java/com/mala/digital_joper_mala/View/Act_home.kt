@@ -323,8 +323,6 @@ class Act_home : ComponentActivity(), Home, JopCountHistory, Achievements {//cla
 
         notificationCount.value = count
 
-        println("Notification = $count")
-
     }
 
     override fun lastCompletedAchievement(data: Pair<String, String>) {
