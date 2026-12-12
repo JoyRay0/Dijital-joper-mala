@@ -317,8 +317,6 @@ class Act_home : ComponentActivity(), Home, JopCountHistory, Achievements {//cla
 
         isNotification.value = isNewNotification
 
-        println("New Notification = $isNewNotification")
-
     }
 
     override fun notificationCount(count: String) {
