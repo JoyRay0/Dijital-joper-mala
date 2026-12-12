@@ -115,18 +115,6 @@ class TrackerPresenter(
             },
             onSuccess = {
 
-
-                if (isSuccess){
-
-                    scopeIO.launch {
-
-                        model.resetAllActivity()
-                        model.resetDeviceInfo()
-
-                    }
-
-                }
-
                 onSuccessResult(isSuccess)
 
             },
