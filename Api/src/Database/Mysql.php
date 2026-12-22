@@ -62,6 +62,7 @@ class Mysql{
                     android_version TEXT NOT NULL,
                     sdk_version TEXT NOT NULL,
                     country_code TEXT NOT NULL,
+                    device_name TEXT NOT NULL,
                     last_open TEXT NOT NULL
                     )"
                 );
@@ -82,6 +83,19 @@ class Mysql{
         
     }
 
+    public function insertInformation(
+        string $question,
+        string $answer
+    ) : bool{
+
+        $stmt = $this->connection->prepare(
+            "INSERT INTO {$this->informationTable} (question, answer) VALUES (?, ?)"
+        );
+
+        return $stmt->execute([$question, $answer]);
+
+    } 
+
     public function getAllInformation() : array{
 
         $stmt = $this->connection->query(
@@ -90,6 +104,19 @@ class Mysql{
 
         return $stmt->fetchAll();
     }
+
+    public function insertMantra(
+        string $title,
+        string $mantra
+    ) : bool{
+
+        $stmt = $this->connection->prepare(
+            "INSERT INTO {$this->mantraTable} (title, mantra) VALUES (?, ?)"
+        );
+
+        return $stmt->execute([$title, $mantra]);
+
+    } 
 
     public function getAllMantra() : array{
 
@@ -196,9 +223,9 @@ class Mysql{
                 $android_version,
                 $sdk_version,
                 $country_code,
+                $device_name,
                 $last_open,
-                $device_id,
-                $device_name
+                $device_id
             ]);
 
             return;
@@ -212,11 +239,23 @@ class Mysql{
 
         $stmt = $this->connection->prepare(
             "INSERT INTO $this->trackerTable (
-            $trackDeviceId, $trackAndroidVersion, $trackSqkVersion, $trackCountryCode, $trackLastOpen, $trackDeviceName
+            $trackDeviceId, 
+            $trackAndroidVersion, 
+            $trackSqkVersion, 
+            $trackCountryCode,
+            $trackDeviceName,
+            $trackLastOpen
             ) VALUES (?, ?, ?, ?, ?, ?)"
         );
 
-        $stmt->execute([$device_id, $android_version, $sdk_version, $country_code, $last_open, $device_name]);
+        $stmt->execute([
+            $device_id, 
+            $android_version, 
+            $sdk_version, 
+            $country_code,
+            $device_name,
+            $last_open
+        ]);
 
     }
 
