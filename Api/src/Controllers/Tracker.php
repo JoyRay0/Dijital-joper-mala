@@ -156,7 +156,7 @@ class Tracker{
             !preg_match("/^[a-zA-Z0-9]+$/", $tracker->deviceId) ||
             !preg_match("/^[0-9]+$/", $tracker->androidVersion) ||
             !preg_match("/^[0-9]+$/", $tracker->sdkVersion) ||
-            !preg_match("/^[A-Z]{2}+$/", $tracker->countryCode) || 
+            !preg_match("/^[A-Z]+$/", $tracker->countryCode) || 
             !preg_match("/^[a-zA-Z0-9 ]+$/", $tracker->deviceName) || 
             !preg_match("/^[0-9-]+$/", $tracker->lastOpen)
         ){
@@ -203,7 +203,7 @@ class Tracker{
         foreach ($trackerData['activity_data'] as $activity){
 
             if(!preg_match("/^[a-zA-Z0-9_]+$/", $activity['activity']) || 
-            $activity['duration'] <= 0
+            $activity['duration'] < 0
             ){
 
                 //file_put_contents(__DIR__ . "/invalid_tracker.json", json_encode($trackerData, JSON_PRETTY_PRINT));
